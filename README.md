@@ -2,39 +2,6 @@
 
 > **Note:** This workflow is for initial testing of the ideal 5-pad touch array model prior to injecting non-idealities and circuit/algorithm fixes.
 
-## Running the Simulation (Python + LTspice)
-
-1. **Keep files in one folder:** Place your Python scripts (`build_touch_array.py`, `write_lt_include.py`, `finger_cases.py`), `five_pad_array.asc`, and the generated include file (`dC_values.inc`) in the same directory so LTspice can resolve `.inc dC_values.inc`.
-2. **Run the Python scripts to generate capacitance parameters:** Execute `finger_cases.py` (which imports `build_touch_array.py` and calls `write_lt_include.py`) to compute the touch capacitances for your chosen finger position and glove thickness and write them into `dC_values.inc`.
-3. **Simulate in LTspice:** Open `five_pad_array.asc` in LTspice and click **Run** to execute the `.tran` sweep using the parameters from `dC_values.inc`.
-4. **Inspect the results:** Probe `dc1`–`dc5` or `touch1`–`touch5` in the waveform viewer, and open the **SPICE Error Log** (`Ctrl + L`) to read the `.meas` steady-state DC averages.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ## Run the five-pad touch-array simulation
 
 The Python model calculates the touch capacitance for each of the five pads. LTspice reads those values from `dC_values.inc` when it runs the schematic.
